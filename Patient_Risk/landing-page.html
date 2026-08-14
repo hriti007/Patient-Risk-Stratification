@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Risk Detection - AI Healthcare Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+            color: #1F2937;
+        }
+
+        /* Animated Gradient Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg,
+                #F9FAFB 0%,
+                #EDE9FE 25%,
+                #DDD6FE 50%,
+                #C4B5FD 75%,
+                #A78BFA 100%
+            );
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Fluid Wave Overlay */
+        .wave-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.4;
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(167, 139, 250, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(196, 181, 253, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(237, 233, 254, 0.2) 0%, transparent 60%);
+            animation: waveFloat 15s ease-in-out infinite;
+        }
+
+        @keyframes waveFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-2%, 2%) scale(1.02); }
+            66% { transform: translate(2%, -2%) scale(0.98); }
+        }
+
+        /* Glowing Blobs */
+        .blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: blobFloat 25s ease-in-out infinite;
+            z-index: -1;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.4) 0%, transparent 70%);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(196, 181, 253, 0.4) 0%, transparent 70%);
+            bottom: -5%;
+            right: -5%;
+            animation-delay: -8s;
+            animation-duration: 20s;
+        }
+
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(237, 233, 254, 0.5) 0%, transparent 70%);
+            top: 40%;
+            left: 50%;
+            animation-delay: -15s;
+            animation-duration: 30s;
+        }
+
+        @keyframes blobFloat {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(10%, -10%) scale(1.1);
+            }
+            50% {
+                transform: translate(-5%, 10%) scale(0.9);
+            }
+            75% {
+                transform: translate(-10%, -5%) scale(1.05);
+            }
+        }
+
+        /* Particle Grid */
+        .particle-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+            background-image:
+                radial-gradient(circle, rgba(107, 70, 193, 0.2) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: particleShift 40s linear infinite;
+        }
+
+        @keyframes particleShift {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #6B46C1 0%, #7C3AED 50%, #8B5CF6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #6B7280;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow:
+                0 8px 32px rgba(107, 70, 193, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow:
+                0 16px 48px rgba(107, 70, 193, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow:
+                0 4px 24px rgba(107, 70, 193, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow:
+                0 8px 32px rgba(107, 70, 193, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(167, 139, 250, 0.3), rgba(196, 181, 253, 0.3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(107, 70, 193, 0.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+            color: #4C1D95;
+        }
+
+        .feature-card p {
+            color: #6B7280;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* CTA Button */
+        .cta-button {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #7C3AED 0%, #8B5CF6 100%);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(124, 58, 237, 0.3);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.4);
+            background: linear-gradient(135deg, #6D28D9 0%, #7C3AED 100%);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .container {
+                padding: 60px 20px;
+            }
+
+            .glass-card {
+                padding: 30px 20px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Breathing Effect on Main Card */
+        @keyframes breathe {
+            0%, 100% {
+                box-shadow:
+                    0 8px 32px rgba(107, 70, 193, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            }
+            50% {
+                box-shadow:
+                    0 16px 48px rgba(107, 70, 193, 0.2),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        .glass-card.breathing {
+            animation: breathe 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Layers -->
+    <div class="background"></div>
+    <div class="wave-overlay"></div>
+    <div class="particle-grid"></div>
+
+    <!-- Glowing Blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>AI-Powered Patient Risk Detection</h1>
+            <p>Predictive healthcare analytics that identifies high-risk patients before complications arise. Powered by advanced machine learning.</p>
+            <button class="cta-button">Get Started</button>
+        </div>
+
+        <!-- Main Dashboard Preview Card -->
+        <div class="glass-card breathing">
+            <h2 style="font-size: 1.75rem; margin-bottom: 15px; color: #4C1D95;">Real-Time Risk Assessment</h2>
+            <p style="color: #6B7280; margin-bottom: 30px; line-height: 1.6;">
+                Our AI models continuously analyze patient data to provide early warnings and actionable insights for healthcare providers.
+            </p>
+
+            <div style="display: flex; gap: 40px; flex-wrap: wrap; justify-content: space-around; margin-top: 40px;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #7C3AED; margin-bottom: 5px;">98.5%</div>
+                    <div style="color: #6B7280; font-size: 0.9rem;">Accuracy Rate</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #7C3AED; margin-bottom: 5px;">24/7</div>
+                    <div style="color: #6B7280; font-size: 0.9rem;">Monitoring</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; font-weight: 700; color: #7C3AED; margin-bottom: 5px;">-40%</div>
+                    <div style="color: #6B7280; font-size: 0.9rem;">Readmission Rate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="card-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧬</div>
+                <h3>Predictive Analytics</h3>
+                <p>Machine learning algorithms analyze patient history, vitals, and lab results to predict adverse events up to 48 hours in advance.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Risk Stratification</h3>
+                <p>Automatically categorize patients by risk level, enabling care teams to prioritize interventions and allocate resources effectively.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Real-Time Alerts</h3>
+                <p>Instant notifications when patient conditions deteriorate, ensuring rapid response and improved outcomes.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>HIPAA Compliant</h3>
+                <p>Enterprise-grade security with end-to-end encryption, ensuring patient data privacy and regulatory compliance.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add subtle mouse follow effect to blobs
+        document.addEventListener('mousemove', (e) => {
+            const blobs = document.querySelectorAll('.blob');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            blobs.forEach((blob, index) => {
+                const speed = (index + 1) * 20;
+                const xMove = (x - 0.5) * speed;
+                const yMove = (y - 0.5) * speed;
+
+                blob.style.transform = `translate(${xMove}px, ${yMove}px)`;
+            });
+        });
+
+        // Smooth scroll for CTA button
+        document.querySelector('.cta-button').addEventListener('click', () => {
+            alert('Ready to transform healthcare with AI? Contact us to get started!');
+        });
+    </script>
+</body>
+</html>
